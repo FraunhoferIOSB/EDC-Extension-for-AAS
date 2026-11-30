@@ -21,10 +21,10 @@ import de.fraunhofer.iosb.ilt.dataspace.app.model.configuration.Configuration;
 import de.fraunhofer.iosb.ilt.dataspace.model.context.registry.AasRegistryContext;
 import org.eclipse.edc.iam.oauth2.spi.client.Oauth2Client;
 import org.eclipse.edc.spi.security.Vault;
+import org.jetbrains.annotations.Nullable;
 
 import java.net.URI;
 import java.util.Objects;
-import javax.annotation.Nullable;
 
 
 /**

@@ -21,8 +21,6 @@ import org.eclipse.edc.iam.oauth2.spi.client.Oauth2Client;
 import org.eclipse.edc.spi.security.Vault;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nonnull;
-
 
 /**
  * DTO representing the absence of authentication, i.e. no credentials are required to access the AAS server.
@@ -40,19 +38,19 @@ public record NoAuthDTO() implements AuthenticationMethodDTO {
 
 
     @Override
-    public @Nonnull AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client) {
+    public  @NotNull AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client) {
         return new NoAuth();
     }
 
 
     @Override
-    public @Nonnull AuthenticationMethod asAuth(@NotNull Vault vault) {
+    public  @NotNull AuthenticationMethod asAuth(@NotNull Vault vault) {
         return new NoAuth();
     }
 
 
     @Override
-    public @Nonnull AuthenticationMethod asAuth() {
+    public  @NotNull AuthenticationMethod asAuth() {
         return new NoAuth();
     }
 }

@@ -103,7 +103,7 @@ public class AasDataAddress extends DataAddress {
             return problems;
         }
 
-        if (reference.getKeys().get(0).getValue() == null) {
+        if (reference.getKeys().getFirst().getValue() == null) {
             problems.add("identifiable in reference has no ID");
         }
 
@@ -237,22 +237,6 @@ public class AasDataAddress extends DataAddress {
 
 
     /**
-     * Converts this AAS data address into an HTTP data address.
-     *
-     * @return the HTTP data address representation
-     */
-    public HttpDataAddress asHttpDataAddress() {
-        HttpDataAddress.Builder httpDataAddress = HttpDataAddress.Builder.newInstance();
-        this.getAdditionalHeaders().forEach(httpDataAddress::addAdditionalHeader);
-
-        return httpDataAddress
-                .baseUrl(String.format("%s/%s", this.getBaseUrl(), this.getPath()))
-                .method(this.getMethod())
-                .build();
-    }
-
-
-    /**
      * Converts an HTTP data address into an AAS data address.
      *
      * @param httpDataAddress the HTTP data address to convert.
@@ -289,7 +273,6 @@ public class AasDataAddress extends DataAddress {
          * @return a new builder
          */
         @JsonCreator
-        @SuppressWarnings("unchecked")
         public static Builder newInstance() {
             return new Builder();
         }

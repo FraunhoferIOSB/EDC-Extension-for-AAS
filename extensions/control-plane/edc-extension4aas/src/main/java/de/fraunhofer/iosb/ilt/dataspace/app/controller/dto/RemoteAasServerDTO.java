@@ -19,8 +19,7 @@ import de.fraunhofer.iosb.ilt.dataspace.aas.lib.auth.AuthenticationMethod;
 import de.fraunhofer.iosb.ilt.dataspace.app.controller.dto.auth.AuthenticationMethodDTO;
 import org.eclipse.edc.iam.oauth2.spi.client.Oauth2Client;
 import org.eclipse.edc.spi.security.Vault;
-
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 
 /**

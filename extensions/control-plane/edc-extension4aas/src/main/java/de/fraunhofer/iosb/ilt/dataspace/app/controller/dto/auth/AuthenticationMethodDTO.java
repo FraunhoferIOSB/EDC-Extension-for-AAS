@@ -20,8 +20,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import de.fraunhofer.iosb.ilt.dataspace.aas.lib.auth.AuthenticationMethod;
 import org.eclipse.edc.iam.oauth2.spi.client.Oauth2Client;
 import org.eclipse.edc.spi.security.Vault;
-
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 
 /**
@@ -64,8 +63,8 @@ public interface AuthenticationMethodDTO {
      * @param client The OAuth2 client used to obtain tokens, if necessary.
      * @return The resolved authentication method.
      */
-    @Nonnull
-    AuthenticationMethod asAuth(@Nonnull Vault vault, @Nonnull Oauth2Client client);
+     @NotNull
+    AuthenticationMethod asAuth( @NotNull Vault vault,  @NotNull Oauth2Client client);
 
 
     /**
@@ -74,8 +73,8 @@ public interface AuthenticationMethodDTO {
      * @param vault The vault where secrets related to access the AAS server may be stored.
      * @return The resolved authentication method.
      */
-    @Nonnull
-    AuthenticationMethod asAuth(@Nonnull Vault vault);
+     @NotNull
+    AuthenticationMethod asAuth( @NotNull Vault vault);
 
 
     /**
@@ -84,6 +83,6 @@ public interface AuthenticationMethodDTO {
      *
      * @return The resolved authentication method.
      */
-    @Nonnull
+     @NotNull
     AuthenticationMethod asAuth();
 }

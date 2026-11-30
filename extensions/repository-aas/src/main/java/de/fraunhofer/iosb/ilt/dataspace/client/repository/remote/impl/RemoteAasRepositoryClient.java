@@ -127,6 +127,7 @@ public class RemoteAasRepositoryClient implements AasRepositoryClient {
 
 
     private List<AssetAdministrationShell> getAas() throws StatusCodeException, ConnectivityException {
+
         return getIdentifiableList(() -> shellInterfaceActivated,
                 aasRepositoryInterface::getAll,
                 (b) -> shellInterfaceActivated = b);

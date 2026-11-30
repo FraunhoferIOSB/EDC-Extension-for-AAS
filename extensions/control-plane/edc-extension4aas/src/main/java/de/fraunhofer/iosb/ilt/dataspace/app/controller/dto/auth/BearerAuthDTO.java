@@ -23,7 +23,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.net.URI;
 import java.util.Objects;
-import javax.annotation.Nonnull;
 
 
 /**
@@ -51,18 +50,18 @@ public record BearerAuthDTO(URI uri, String clientId, String clientSecret, Strin
     }
 
 
-    public @Nonnull AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client) {
+    public @NotNull AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client) {
         return new BearerAuth(clientId, clientSecret, uri, client, vault);
     }
 
 
-    public @Nonnull AuthenticationMethod asAuth(@NotNull Vault vault) {
+    public @NotNull AuthenticationMethod asAuth(@NotNull Vault vault) {
         throw new IllegalArgumentException("Bearer auth requires oauth2 client");
     }
 
 
     @Override
-    public @Nonnull AuthenticationMethod asAuth() {
+    public @NotNull AuthenticationMethod asAuth() {
         throw new IllegalArgumentException("Bearer auth requires vault, oauth2 client");
     }
 }

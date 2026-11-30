@@ -75,7 +75,7 @@ public class RegistryControllerIT extends AbstractAasServerControllerIT<Registry
         assertTrue(selfDescription.getConceptDescriptions().isEmpty());
 
         assertIdentifiables(List.of(asShell(shellDescriptor)), selfDescription.getAssetAdministrationShells());
-        assertIdentifiables(List.of(asSubmodel(shellDescriptor.getSubmodelDescriptors().get(0))), selfDescription.getSubmodels());
+        assertIdentifiables(List.of(asSubmodel(shellDescriptor.getSubmodelDescriptors().getFirst())), selfDescription.getSubmodels());
     }
 
 
@@ -118,7 +118,7 @@ public class RegistryControllerIT extends AbstractAasServerControllerIT<Registry
     }
 
 
-    private void mockEmptySubmodelDescriptorRequest() throws SerializationException, UnsupportedModifierException {
+    private void mockEmptySubmodelDescriptorRequest() throws SerializationException {
         mockResponse(Method.GET, String.format("/%s", "submodel-descriptors"), emptyPage(), 200);
     }
 

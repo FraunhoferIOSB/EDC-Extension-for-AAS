@@ -57,3 +57,7 @@ distributions/azure/azure.properties
 bin
 .settings
 .kotlin
+
+# python
+__pycache__
+.venv

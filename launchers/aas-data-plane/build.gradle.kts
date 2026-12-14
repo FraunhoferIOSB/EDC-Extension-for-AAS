@@ -13,7 +13,10 @@ plugins {
 }
 
 dependencies {
-    runtimeOnly(libs.edc.dataplane.base.bom)
+    runtimeOnly(libs.edc.dataplane.base.bom) {
+        // Replaced by DataplaneSelfRegistrationExtension (data-plane-aas), which attaches the participant context id
+        exclude("org.eclipse.edc", "data-plane-self-registration")
+    }
 
     runtimeOnly(libs.edc.auth.tokenbased)
     runtimeOnly(libs.edc.vault.hashicorp)

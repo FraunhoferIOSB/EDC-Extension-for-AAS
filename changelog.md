@@ -2,11 +2,18 @@
 
 ## Current development version (V2.5.0-SNAPSHOT)
 
+Compatibility: **Eclipse Dataspace Connector v0.18.2**
+
 ### New Features
 
 ### Bugfixes
 
 ### Miscellaneous
+
+* Updated FA³ST to 2.0.0, AAS4J to 3.0.1
+* Updated Tractus-X to 0.14.0-SNAPSHOT (built against EDC 0.18.2)
+    * The `legacy-data-plane-signaling` backport replaces EDC 0.18's new flow controllers on the control-plane launchers, so PULL transfers work again without a consumer-side data plane
+    * `DataplaneSelfRegistrationExtension` (data-plane-aas) registers the embedded data plane with its participant context id, which EDC 0.18 requires for catalog distributions and data plane selection
 
 ## V2.4.0
 

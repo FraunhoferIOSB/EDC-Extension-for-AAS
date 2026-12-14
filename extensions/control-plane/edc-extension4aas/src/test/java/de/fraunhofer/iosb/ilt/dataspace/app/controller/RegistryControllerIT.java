@@ -54,8 +54,8 @@ public class RegistryControllerIT extends AbstractAasServerControllerIT<Registry
 
     @Test
     void test_register_singleShellDescriptorIncludingASubmodelDescriptor()
-            throws UnsupportedModifierException, de.fraunhofer.iosb.ilt.faaast.service.dataformat.SerializationException,
-            StatusCodeException, ConnectivityException {
+            throws UnsupportedModifierException,
+            StatusCodeException, ConnectivityException, SerializationException {
         AssetAdministrationShellDescriptor shellDescriptor = getShellDescriptor();
 
         mockResponse(MockServerTestExtension.Method.GET, String.format("/%s", "shell-descriptors"), asPage(List.of(shellDescriptor)), 200);
@@ -75,7 +75,7 @@ public class RegistryControllerIT extends AbstractAasServerControllerIT<Registry
         assertTrue(selfDescription.getConceptDescriptions().isEmpty());
 
         assertIdentifiables(List.of(asShell(shellDescriptor)), selfDescription.getAssetAdministrationShells());
-        assertIdentifiables(List.of(asSubmodel(shellDescriptor.getSubmodelDescriptors().get(0))), selfDescription.getSubmodels());
+        assertIdentifiables(List.of(asSubmodel(shellDescriptor.getSubmodelDescriptors().getFirst())), selfDescription.getSubmodels());
     }
 
 
@@ -118,7 +118,7 @@ public class RegistryControllerIT extends AbstractAasServerControllerIT<Registry
     }
 
 
-    private void mockEmptySubmodelDescriptorRequest() throws de.fraunhofer.iosb.ilt.faaast.service.dataformat.SerializationException, UnsupportedModifierException {
+    private void mockEmptySubmodelDescriptorRequest() throws SerializationException, UnsupportedModifierException {
         mockResponse(Method.GET, String.format("/%s", "submodel-descriptors"), emptyPage(), 200);
     }
 

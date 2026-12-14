@@ -2,11 +2,17 @@
 
 ## Current development version (V2.5.0-SNAPSHOT)
 
+Compatibility: **Eclipse Dataspace Connector v0.18.2**
+
 ### New Features
 
 ### Bugfixes
 
 ### Miscellaneous
+
+* Updated FA³ST to 2.0.0, AAS4J to 3.0.1
+* Updated Tractus-X to 0.14.0-SNAPSHOT, adopting its legacy data plane signaling flow to keep PULL transfers working on EDC 0.18.2
+* Registered the embedded data plane with its participant context id, as required by EDC 0.18 catalog and transfer lookups
 
 ## V2.4.0
 

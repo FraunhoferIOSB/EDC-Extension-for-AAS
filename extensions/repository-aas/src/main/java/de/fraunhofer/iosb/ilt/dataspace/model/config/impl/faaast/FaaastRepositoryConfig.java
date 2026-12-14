@@ -21,8 +21,8 @@ import de.fraunhofer.iosb.ilt.faaast.service.config.ServiceConfig;
 import de.fraunhofer.iosb.ilt.faaast.service.endpoint.http.HttpEndpointConfig;
 import de.fraunhofer.iosb.ilt.faaast.service.persistence.memory.PersistenceInMemoryConfig;
 import de.fraunhofer.iosb.ilt.faaast.service.starter.util.ServiceConfigHelper;
+import tools.jackson.core.exc.JacksonIOException;
 
-import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
@@ -71,7 +71,7 @@ public class FaaastRepositoryConfig extends AasRepositoryConfig<ServiceConfig> {
         return httpEndpoints.stream()
                 .filter(ep -> customPort == null || (ep.getPort() != customPort))
                 .findFirst()
-                .orElseGet(() -> httpEndpoints.get(0));
+                .orElseGet(() -> httpEndpoints.getFirst());
     }
 
 
@@ -183,7 +183,7 @@ public class FaaastRepositoryConfig extends AasRepositoryConfig<ServiceConfig> {
                         try {
                             return ServiceConfigHelper.load(file);
                         }
-                        catch (IOException e) {
+                        catch (JacksonIOException e) {
                             throw new IllegalArgumentException(String.format("Could not load FA³ST service config from path %s",
                                     configPath), e);
                         }

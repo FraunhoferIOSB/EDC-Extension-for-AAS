@@ -145,11 +145,6 @@ Add a `<repository>` (and `<server>` credentials) to `settings.xml`:
 
 ### Notes
 
-- The artifacts depend on
-  [FA³ST Service](https://github.com/FraunhoferIOSB/FAAAST-Service) `1.4.0-SNAPSHOT`,
-  so consumers must also add the Sonatype snapshots repository:
-  `https://central.sonatype.com/repository/maven-snapshots`. Once FA³ST `1.4.0`
-  is released, this requirement disappears for non-snapshot versions.
 - Snapshots of the extension itself (`...-SNAPSHOT`) are published from `main`
   and can be consumed the same way.
 

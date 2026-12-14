@@ -40,14 +40,13 @@ public class MockServerTestExtension {
     protected final Monitor monitor = new ConsoleMonitor().withPrefix("test");
     private final JsonApiSerializer jsonApiSerializer = new JsonApiSerializer();
 
-
     protected static URI getUri() {
         return URI.create(server.baseUrl());
     }
 
 
-    protected void mockResponse(Method method, String requestPath, Object responseBody, int responseStatus) throws SerializationException,
-            UnsupportedModifierException {
+    protected void mockResponse(Method method, String requestPath, Object responseBody, int responseStatus)
+            throws SerializationException, UnsupportedModifierException {
         switch (method) {
             case GET -> mockGetResponse(requestPath, responseBody, responseStatus);
             case PUT -> mockPutResponse(requestPath, responseBody, responseStatus);
@@ -59,8 +58,8 @@ public class MockServerTestExtension {
     }
 
 
-    private void mockGetResponse(String requestPath, Object responseBody, int responseStatus) throws SerializationException,
-            UnsupportedModifierException {
+    private void mockGetResponse(String requestPath, Object responseBody, int responseStatus)
+            throws SerializationException, UnsupportedModifierException {
         server.stubFor(WireMock.get(urlPathEqualTo(requestPath))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
@@ -69,8 +68,8 @@ public class MockServerTestExtension {
     }
 
 
-    private void mockPutResponse(String requestPath, Object responseBody, int responseStatus) throws SerializationException,
-            UnsupportedModifierException {
+    private void mockPutResponse(String requestPath, Object responseBody, int responseStatus)
+            throws SerializationException, UnsupportedModifierException {
         server.stubFor(WireMock.put(urlPathEqualTo(requestPath))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
@@ -86,15 +85,14 @@ public class MockServerTestExtension {
     }
 
 
-    private void mockPostResponse(String requestPath, Object responseBody, int responseStatus) throws SerializationException,
-            UnsupportedModifierException {
+    private void mockPostResponse(String requestPath, Object responseBody, int responseStatus)
+            throws SerializationException, UnsupportedModifierException {
         server.stubFor(WireMock.post(urlPathEqualTo(requestPath))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
                         .withBody(jsonApiSerializer.write(responseBody))
                         .withStatus(responseStatus)));
     }
-
 
     protected enum Method {
         GET,

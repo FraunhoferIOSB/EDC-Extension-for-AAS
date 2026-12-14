@@ -63,8 +63,8 @@ public interface AuthenticationMethodDTO {
      * @param client The OAuth2 client used to obtain tokens, if necessary.
      * @return The resolved authentication method.
      */
-     @NotNull
-    AuthenticationMethod asAuth( @NotNull Vault vault,  @NotNull Oauth2Client client);
+    @NotNull
+    AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client);
 
 
     /**
@@ -73,8 +73,8 @@ public interface AuthenticationMethodDTO {
      * @param vault The vault where secrets related to access the AAS server may be stored.
      * @return The resolved authentication method.
      */
-     @NotNull
-    AuthenticationMethod asAuth( @NotNull Vault vault);
+    @NotNull
+    AuthenticationMethod asAuth(@NotNull Vault vault);
 
 
     /**
@@ -83,6 +83,6 @@ public interface AuthenticationMethodDTO {
      *
      * @return The resolved authentication method.
      */
-     @NotNull
+    @NotNull
     AuthenticationMethod asAuth();
 }

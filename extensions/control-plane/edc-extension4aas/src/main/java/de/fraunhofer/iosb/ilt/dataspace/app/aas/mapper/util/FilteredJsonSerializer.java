@@ -52,8 +52,8 @@ public class FilteredJsonSerializer extends JsonSerializer {
         super();
         Class<?> type = JsonSerializer.class;
 
-        System.out.println("Loaded from: "
-                + type.getProtectionDomain().getCodeSource().getLocation());
+        System.out.println("Loaded from: " +
+                type.getProtectionDomain().getCodeSource().getLocation());
 
         for (var field: type.getDeclaredFields()) {
             System.out.println(field.getName() + ": " + field.getType().getName());

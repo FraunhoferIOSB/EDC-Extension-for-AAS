@@ -38,19 +38,19 @@ public record NoAuthDTO() implements AuthenticationMethodDTO {
 
 
     @Override
-    public  @NotNull AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client) {
+    public @NotNull AuthenticationMethod asAuth(@NotNull Vault vault, @NotNull Oauth2Client client) {
         return new NoAuth();
     }
 
 
     @Override
-    public  @NotNull AuthenticationMethod asAuth(@NotNull Vault vault) {
+    public @NotNull AuthenticationMethod asAuth(@NotNull Vault vault) {
         return new NoAuth();
     }
 
 
     @Override
-    public  @NotNull AuthenticationMethod asAuth() {
+    public @NotNull AuthenticationMethod asAuth() {
         return new NoAuth();
     }
 }

@@ -43,6 +43,7 @@ public class MockServerTestExtension {
         return URI.create(server.baseUrl());
     }
 
+
     protected void mockResponse(Method method, String requestPath, Object responseBody, int responseStatus) throws SerializationException {
         switch (method) {
             case GET -> mockGetResponse(requestPath, responseBody, responseStatus);
@@ -54,6 +55,7 @@ public class MockServerTestExtension {
         }
     }
 
+
     private void mockGetResponse(String requestPath, Object responseBody, int responseStatus) throws SerializationException {
         server.stubFor(WireMock.get(urlPathEqualTo(requestPath))
                 .willReturn(aResponse()
@@ -61,6 +63,7 @@ public class MockServerTestExtension {
                         .withBody(new Result(responseBody).toString())
                         .withStatus(responseStatus)));
     }
+
 
     private void mockPutResponse(String requestPath, Object responseBody, int responseStatus) throws SerializationException {
         server.stubFor(WireMock.put(urlPathEqualTo(requestPath))
@@ -70,11 +73,13 @@ public class MockServerTestExtension {
                         .withStatus(responseStatus)));
     }
 
+
     private void mockDeleteResponse(String requestPath, int responseStatus) {
         server.stubFor(WireMock.delete(urlPathEqualTo(requestPath))
                 .willReturn(aResponse()
                         .withStatus(responseStatus)));
     }
+
 
     private void mockPostResponse(String requestPath, Object responseBody, int responseStatus) throws SerializationException {
         server.stubFor(WireMock.post(urlPathEqualTo(requestPath))
@@ -84,17 +89,18 @@ public class MockServerTestExtension {
                         .withStatus(responseStatus)));
     }
 
+
     private String wrapInResult(String toWrap) {
         return String.format("{\"result\":[%s],\"pagingMetadata\"}", toWrap);
     }
 
     private record Result(Object object) {
-        private static final JsonSerializer jsonSerializer = new JsonSerializer();
+        private static final JsonSerializer JSON_SERIALIZER = new JsonSerializer();
 
         @Override
         public @NotNull String toString() {
             try {
-                return String.format("{\"result\":[%s],\"paging_metadata\":{}}", jsonSerializer.write(object));
+                return String.format("{\"result\":[%s],\"paging_metadata\":{}}", JSON_SERIALIZER.write(object));
             }
             catch (SerializationException e) {
                 throw new RuntimeException(String.format("Could not serialize %s", object), e);
